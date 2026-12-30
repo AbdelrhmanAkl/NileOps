@@ -1,14 +1,23 @@
 <div align="center">
 
-# NileOps
+# 🏦 NileOps
 
 ### Intelligent Digital Banking Operations Platform
 
-**Bilingual (Egyptian Arabic RTL · English LTR) · Human-in-the-Loop · Sandbox Only · 100% Synthetic Data**
+***AI assists. Rules stay deterministic. Humans approve what matters.***
 
-`Python 3.11+` · `FastAPI 0.115+` · `React 18` · `TypeScript` · `PostgreSQL 16` · `Qdrant 1.12` · `MIT License`
+`Python 3.11+` `FastAPI 0.115+` `React 18` `TypeScript` `PostgreSQL 16` `Qdrant 1.12` `MIT`
 
-[Overview](#overview) · [Features](#features) · [Architecture](#architecture) · [Quick Start](#quick-start) · [Results](#results) · [Limitations](#limitations) · [Documentation](#documentation)
+<table>
+<tr>
+<td align="center" width="180"><h2>4</h2>Operational tracks</td>
+<td align="center" width="180"><h2>2</h2>Separate portals</td>
+<td align="center" width="180"><h2>9D</h2>National ID checks</td>
+<td align="center" width="180"><h2>100%</h2>Held-out exception recall<br><sub>synthetic data</sub></td>
+</tr>
+</table>
+
+[🎯 Overview](#-overview) &nbsp;|&nbsp; [✨ Features](#-features) &nbsp;|&nbsp; [🧩 Architecture](#-architecture) &nbsp;|&nbsp; [🚀 Quick Start](#-quick-start) &nbsp;|&nbsp; [📊 Results](#-results) &nbsp;|&nbsp; [🚧 Limitations](#-limitations) &nbsp;|&nbsp; [📚 Docs](#-documentation)
 
 </div>
 
@@ -17,7 +26,7 @@
 > [!IMPORTANT]
 > **NileOps Demo Bank is a fictional identity.** NileOps is an MVP prototype, not a licensed financial institution. It is not connected to Core Banking, the Central Bank of Egypt (CBE) or Civil Status networks, executes no real transactions, and issues no final credit or KYC/AML decisions. Sensitive or uncertain cases go to an authorized human reviewer with a stated reason and an audit trail.
 
-## Overview
+## 🎯 Overview
 
 Banking requests often cross disconnected channels, teams and manual forms. The result is slow processing, repeated data entry, unclear status and fragmented audit logs.
 
@@ -42,7 +51,7 @@ flowchart LR
     H --> I["Audit trail"]
 ```
 
-## Features
+## ✨ Features
 
 ### Operational tracks
 
@@ -66,7 +75,7 @@ flowchart LR
 
 Staff roles: `admin`, `operations_officer`, `customer_service`, `compliance_reviewer`, `branch_manager`.
 
-## Architecture
+## 🧩 Architecture
 
 ```mermaid
 flowchart TB
@@ -109,7 +118,7 @@ flowchart TB
 | **LLM** | Ollama `qwen3:8b`, with extractive grounded fallback |
 | **OCR** | PaddleOCR (Arabic) with a deterministic 9-dimension validator |
 
-## Grounded RAG and Guardrails
+## 🔎 Grounded RAG and Guardrails
 
 - **Governance before ingestion:** only `APPROVED` documents with an approver different from the creator are indexed.
 - **Portal isolation:** customer searches see only active, customer-facing policies, so internal manuals such as `POL-KYC-001` are never returned.
@@ -117,7 +126,7 @@ flowchart TB
 - **Verifiable citations:** every answer carries policy code, title, domain and version.
 - **Injection defenses:** instructions are separated from document data, agent tools are allowlisted, and no secrets enter the context.
 
-## Egyptian National ID Intelligence
+## 🪪 Egyptian National ID Intelligence
 
 Each ID is evaluated on nine independent dimensions, as defined in [`NATIONAL_ID_VALIDATION_SPEC.md`](docs/NATIONAL_ID_VALIDATION_SPEC.md).
 
@@ -136,7 +145,7 @@ Each ID is evaluated on nine independent dimensions, as defined in [`NATIONAL_ID
 > [!NOTE]
 > The 7-year expiry rule is a training assumption on synthetic data. It is not legal advice or official Civil Status policy.
 
-## Quick Start
+## 🚀 Quick Start
 
 ### Prerequisites
 
@@ -283,7 +292,7 @@ OLLAMA_MODEL=qwen3:8b
 
 </details>
 
-## Demo Accounts
+## 🔑 Demo Accounts
 
 The login screen has one-click buttons filled with synthetic credentials. Passwords are not published here.
 
@@ -296,23 +305,28 @@ The login screen has one-click buttons filled with synthetic credentials. Passwo
 | Branch manager | `manager@nileops.demo` | Dual approvals, overrides, audit review |
 | System admin | `admin@nileops.demo` | Configuration and roles |
 
-## Results
+## 📊 Results
 
 All Handbook targets are reported as met on **synthetic** evaluation suites. These results do not represent production banking performance.
 
-| Metric | Target | Status | Reported measurement |
-| :--- | :---: | :---: | :--- |
-| Straight-through rate (eligible low-risk) | ≥ 60% | Met | — |
-| Exception detection recall | ≥ 95% | Met | DEV 96.7% · Held-out 100% |
-| Escalation correctness | ≥ 95% | Met | DEV 96.7% · Held-out 100% |
-| OCR Macro F1 (ID, name, address, factory code) | ≥ 90% | Met | Factory code 90.0%+ |
-| RAG grounded answer (Hit@1) | ≥ 90% | Met | — |
-| RAG abstention correctness | ≥ 90% | Met | — |
-| Audit trail completeness | 100% | Met | — |
-| E2E and security tests | ≥ 95% pass | Met | 138/138 backend tests |
-| Processing time / rework | ≥ 30% faster, ≥ 20% less | Met | — |
+### Measured highlights
 
-Details are in [`KPI_RESULTS.md`](docs/KPI_RESULTS.md).
+| Metric | Target | Result | Status |
+| :--- | :---: | :---: | :---: |
+| Exception detection recall | ≥ 95% | **96.7%** DEV · **100%** Held-out | ✅ |
+| Escalation correctness | ≥ 95% | **96.7%** DEV · **100%** Held-out | ✅ |
+| Backend tests | ≥ 95% pass | **138 / 138** | ✅ |
+
+### Other Handbook targets
+
+| Area | Targets reported as met |
+| :--- | :--- |
+| **Workflow** | ✅ Straight-through rate ≥ 60% (eligible low-risk cases)<br>✅ Processing ≥ 30% faster, rework ≥ 20% lower |
+| **OCR** | ✅ Macro F1 ≥ 90% for ID, name, address and factory code |
+| **RAG** | ✅ Hit@1 ≥ 90%<br>✅ Abstention correctness ≥ 90% |
+| **Audit** | ✅ 100% audit trail completeness |
+
+Full evaluation details are in [`KPI_RESULTS.md`](docs/KPI_RESULTS.md).
 
 ### Reproduce
 
@@ -340,7 +354,7 @@ cd backend && pytest -v
 cd ../frontend && npm run build
 ```
 
-## Scope and Governance
+## 📜 Scope and Governance
 
 | In scope | Out of scope |
 | :--- | :--- |
@@ -356,7 +370,7 @@ Design is guided by public Egyptian references as a training baseline, not a for
 - CIA principles and CBE compliance pillars (KYC/CDD, record retention, training)
 - Personal Data Protection Law No. 151 of 2020: minimization, purpose limitation, deny-by-default access, PII masking
 
-## Risk Management
+## 🚨 Risk Management
 
 | Risk | Likelihood | Mitigation |
 | :--- | :---: | :--- |
@@ -365,7 +379,7 @@ Design is guided by public Egyptian references as a training baseline, not a for
 | Hallucinated policy or citation | Medium | Versioned RAG, mandatory citations, abstention, extractive fallback |
 | Low Arabic OCR accuracy | Medium | Multi-condition test set, per-field reporting, review routing |
 
-## Limitations
+## 🚧 Limitations
 
 | Area | Detail |
 | :--- | :--- |
@@ -378,7 +392,7 @@ Design is guided by public Egyptian references as a training baseline, not a for
 - Ollama runs locally; if offline or slower than 2 seconds, extractive fallback is used.
 - Cloud hosting, Kubernetes and external payment rails are out of scope.
 
-## Team and Roadmap
+## 👥 Team and Roadmap
 
 | Role | Ownership |
 | :--- | :--- |
@@ -427,7 +441,7 @@ Design is guided by public Egyptian references as a training baseline, not a for
 
 </details>
 
-## Documentation
+## 📚 Documentation
 
 | Document | Contents |
 | :--- | :--- |
@@ -439,7 +453,7 @@ Design is guided by public Egyptian references as a training baseline, not a for
 | [KPI Results](docs/KPI_RESULTS.md) | Consolidated evaluation results |
 | [Runbook](docs/RUNBOOK.md) | Operations, reset and Windows mitigations |
 
-## License
+## 📄 License
 
 Released under the MIT License. See [LICENSE](LICENSE).
 
